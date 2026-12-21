@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rate n Kritsar · naiequipment</title>
+<meta name="claude:search" content="Halaman Rate n Kritsar (rating dan kritik saran) untuk toko naiequipment. Pelanggan mengisi nama, kritsar, dan rating bintang, lalu semuanya tampil di satu tabel berhalaman beserta jumlah total. Tampilan cokelat, dusty pink, dan krem yang lembut dan feminin, mirip papan testimoni atau guestbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="brand">naiequipment</p>
+  <h1>Rate n Kritsar</h1>
+  <p class="sub">manner wherein ye impart your words shall hold sway over the course of all my undertakings henceforth.</p>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Ringkasan">
+    <div class="stat"><b id="total">0</b><span>Total Rate n Kritsar</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="card formcard">
+      <img class="sticker s-dream" src="assets/dream.png" alt="">
+      <h2>Isi Rate n Kritsar</h2>
+      <form id="form" novalidate>
+        <label for="nama">Nama</label>
+        <input id="nama" maxlength="40" autocomplete="name" placeholder="Nama kamu" required>
+        <label for="rnk">Kritsar</label>
+        <textarea id="rnk" maxlength="300" rows="4" placeholder="Tulis kritik dan saran kamu di sini" required></textarea>
+        <small class="count"><span id="cnt">0</span>/300</small>
+        <label id="ratelabel">Rate</label>
+        <div class="rate" role="radiogroup" aria-labelledby="ratelabel" id="rate"></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="send" type="submit">Kirim</button>
+      </form>
+    </section>
+
+    <section class="card listcard">
+      <img class="sticker s-stamp" src="assets/stamp.png" alt="">
+      <h2>Daftar Rate n Kritsar</h2>
+      <div class="sortbar" role="group" aria-label="Urutkan"><button type="button" data-s="new" class="on" aria-pressed="true">Terbaru</button><button type="button" data-s="old" aria-pressed="false">Terlama</button></div>
+      <table>
+        <thead><tr><th>No</th><th>Nama</th><th>Kritsar</th><th>Rate</th><th>Tanggal</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>Belum ada Rate n Kritsar. Jadi yang pertama menulis.</p>
+      <nav class="pager" id="pager" aria-label="Halaman"></nav>
+      <img class="sticker s-angel" src="assets/angel.png" alt="">
+    </section>
+  </div>
+</main>
+
+<footer><p>naiequipment</p><a class="admlink" href="admin.html">Admin</a></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
